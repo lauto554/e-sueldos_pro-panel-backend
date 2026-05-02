@@ -47,6 +47,28 @@ components:
         tokens:
           $ref: '#/components/schemas/AuthTokens'
 
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        stock:
+          type: number
+      example:
+        id: 5ebac534954b54139806c112
+        name: Sample product
+        description: A sample product description
+        price: 19.99
+        category: electronics
+        stock: 100
     Error:
       type: object
       properties:
@@ -92,6 +114,15 @@ components:
           example:
             code: 404
             message: Not found
+    ProductNotFound:
+      description: Product not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: 404
+            message: Product not found
 
   securitySchemes:
     bearerAuth:
